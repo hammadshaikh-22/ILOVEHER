@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I’m Sorry 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff0f5;--bg2:#ffc2d6;--ink:#7a1f45;--pink:#ff4d8d;--pink2:#ff7aa8;--card:#ffffffcc;--soft:#b04a76;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f1e;--bg2:#4d1636;--ink:#ffd9e8;--card:#ffffff14;--soft:#ffb3cf}}
+:root[data-theme="dark"]{--bg1:#2a0f1e;--bg2:#4d1636;--ink:#ffd9e8;--card:#ffffff14;--soft:#ffb3cf}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);
+font-family:'Quicksand',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.screen{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center}
+.screen.on{display:flex;animation:pop .6s ease}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.bear{font-size:76px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h1{font-family:'Dancing Script',cursive,serif;font-size:clamp(38px,12vw,58px);margin:8px 0 6px;line-height:1.1}
+p.sub{margin:0 0 28px;font-size:17px;color:var(--soft);min-height:46px;max-width:300px}
+.btns{display:flex;gap:18px;align-items:center;justify-content:center;min-height:64px}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;cursor:pointer;color:#fff;padding:14px 30px;font-size:18px;transition:transform .15s}
+#yes{background:linear-gradient(135deg,var(--pink),var(--pink2));box-shadow:0 8px 20px #ff4d8d55}
+#yes:active{transform:scale(.95)}
+#no{background:#9b8a93;box-shadow:0 6px 14px #0002;z-index:5;transition:left .25s,top .25s}
+.card{background:var(--card);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:26px;padding:22px 18px;width:100%;max-width:370px;box-shadow:0 12px 34px #ff4d8d33}
+.frame{background:#fff;padding:12px 12px 44px;border-radius:8px;box-shadow:0 8px 22px #0003;transform:rotate(-2deg);margin:6px auto 18px;width:min(78%,260px);position:relative;cursor:pointer}
+.photo{aspect-ratio:1/1;border-radius:4px;background:#ffe3ee center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b04a76;font-size:14px;gap:6px}
+.photo{display:block;width:100%;object-fit:cover}
+.cap{position:absolute;bottom:10px;left:0;right:0;font-family:'Dancing Script',cursive,serif;font-size:21px;color:#7a1f45}
+.lines{font-family:'Dancing Script',cursive,serif;font-size:24px;line-height:1.35;margin:0}
+.lines small{display:block;font-family:'Quicksand',sans-serif;font-size:14px;color:var(--soft);margin-top:12px}
+.change{margin-top:14px;background:transparent;color:var(--soft);font-size:13px;padding:6px 12px;border:1px dashed var(--soft)}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<main class="screen on" id="ask">
+  <div class="bear">🥺</div>
+  <h1>I’m so sorry janu</h1>
+  <p class="sub" id="sub">Please forgive me, meri zaynab nur? 💗</p>
+  <div class="btns" id="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+</main>
+
+<main class="screen" id="done">
+  <h1>Yaaay! I love you 💞</h1>
+  <div class="card">
+    <div class="frame" id="frame">
+      <img class="photo" id="photo" src="IMG-20261117-WA0028.jpg" alt=""> <!-- PUT YOUR IMAGE URL IN src -->
+      <div class="cap">my favourite person</div>
+    </div>
+    <p class="lines">You’re my sunshine on cloudy days, my calm in every storm.<br>
+    I’m sorry for hurting you, you deserve all the love in the world, and I’ll spend forever giving it to you.I honestly do not think you realize how special you are to me You have this beautiful way of making my days better without even trying and somehow just thinking about you is enough to put the biggest smile on my face I love the way you make me feel and all the little things about you that make you so different from everyone else If I could spend every day making you smile and reminding you how beautiful and precious you are to me I would do it without getting tired I hope you always know that you are someone I never want to lose and that having you in my life is one of the sweetest things that has ever happened to me I would choose you in every lifetime without a second thought 🌹
+    <small>Thank you for forgiving me, my heart is yours always.</small></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var yes=$('yes'),no=$('no'),sub=$('sub'),btns=$('btns');
+  var msgs=["Hehe, nice try 😜","Pretty please? 🥹","The No button is shy 🙈","You can’t catch it! 💨","Okay, just press Yes 💕","I’ll bring chocolates 🍫"];
+  var tries=0,scale=1,moved=false;
+
+  function hearts(n,fast){
+    var box=$('hearts'),e=['💗','💖','💕','🌸','💘'];
+    for(var i=0;i<n;i++){
+      var s=document.createElement('span');
+      s.textContent=e[Math.floor(Math.random()*e.length)];
+      s.style.left=Math.random()*100+'%';
+      s.style.fontSize=(14+Math.random()*22)+'px';
+      s.style.animationDuration=(fast?3+Math.random()*3:6+Math.random()*6)+'s';
+      s.style.animationDelay=(fast?Math.random()*.8:Math.random()*2)+'s';
+      box.appendChild(s);
+      setTimeout(function(x){x.remove()}.bind(null,s),13000);
+    }
+  }
+  hearts(10);setInterval(function(){hearts(2)},1800);
+
+  function dodge(ev){
+    if(ev){ev.preventDefault();ev.stopPropagation();}
+    if(!moved){
+      var r=no.getBoundingClientRect();
+      btns.style.minHeight=r.height+'px';
+      no.style.position='fixed';no.style.left=r.left+'px';no.style.top=r.top+'px';
+      moved=true;
+    }
+    var w=no.offsetWidth,h=no.offsetHeight,m=12;
+    var top=parseFloat(getComputedStyle(document.documentElement).paddingTop)||0;
+    var x=m+Math.random()*(innerWidth-w-2*m);
+    var y=top+m+Math.random()*(innerHeight-h-top-2*m-24);
+    no.style.left=x+'px';no.style.top=y+'px';
+    tries++;
+    sub.textContent=msgs[(tries-1)%msgs.length];
+    scale=Math.min(scale+.12,1.7);
+    yes.style.transform='scale('+scale+')';
+    yes.style.margin=(scale*6)+'px '+(scale*10)+'px';
+  }
+  no.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')dodge(e)});
+  no.addEventListener('touchstart',dodge,{passive:false});
+  no.addEventListener('click',dodge);
+
+  yes.addEventListener('click',function(){
+    $('ask').classList.remove('on');
+    no.style.display='none';
+    $('done').classList.add('on');
+    window.scrollTo(0,0);
+    hearts(40,true);
+  });
+
+})();
+</script>
+</body>
+</html>
